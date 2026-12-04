@@ -1,0 +1,35 @@
+{
+  "name": "drawing-course",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "test": "vitest",
+    "lint": "oxlint src"
+  },
+  "dependencies": {
+    "@kobalte/solidbase": "3.0.0",
+    "@solidjs/router": "2.0.1",
+    "@solidjs/web": "2.0.4",
+    "solid-js": "2.0.4"
+  },
+  "devDependencies": {
+    "@iconify-json/ri": "^1.2.10",
+    "@solidjs/diagnostics": "^2.0.4",
+    "@solidjs/start-devtools": "1.0.1",
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@types/node": "^26.6.11",
+    "eslint-plugin-solid": "~0.20.0",
+    "jsdom": "^31.0.1",
+    "oxlint": "~1.92.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "version": "0.0.0",
+  "license": "MIT"
+}

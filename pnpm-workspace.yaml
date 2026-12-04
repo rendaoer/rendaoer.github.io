@@ -1,0 +1,6 @@
+packages:
+  - "."
+
+overrides:
+  "@solidjs/router": "2.0.1"
+
