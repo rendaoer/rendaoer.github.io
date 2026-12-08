@@ -157,7 +157,7 @@ Settings → Pages → Custom domain 填域名并配置 DNS；仍然使用 `BASE
 - **开始之前 / 练习纸 / 毕业作品 / 问答**：`src/routes/course/*.mdx`
 - **插图**：替换 `public/figs/*.svg`，文件名与 MDX 里的 `name` 对应
 - **练习纸**：替换 `public/sheets/*.pdf` 和 `*.png`
-- **样式**：`src/custom-theme/custom.css`
+- **样式**：`src/custom-theme/*.css`
 
 字体使用系统字体（Noto Serif/Sans CJK、Songti SC、PingFang SC），不依赖网络。
 

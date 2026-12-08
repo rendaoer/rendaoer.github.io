@@ -2,6 +2,9 @@ import { createSolidBase, defineTheme } from "@kobalte/solidbase/config";
 import defaultTheme from "@kobalte/solidbase/default-theme";
 import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vitest/config";
+import { weeks } from "./src/data/course.ts";
+
+const weekItems = weeks.map((w) => ({ title: `第 ${w.n} 周 · ${w.title}`, link: `/week-${w.n}` }));
 
 const theme = defineTheme({
   componentsPath: import.meta.resolve("./src/custom-theme"),
@@ -36,16 +39,7 @@ export default defineConfig({
             },
             {
               title: "八周课程",
-              items: [
-                { title: "第 1 周 · 线条", link: "/week-1" },
-                { title: "第 2 周 · 基本形", link: "/week-2" },
-                { title: "第 3 周 · 光影", link: "/week-3" },
-                { title: "第 4 周 · 自然", link: "/week-4" },
-                { title: "第 5 周 · 动物", link: "/week-5" },
-                { title: "第 6 周 · 人与生活", link: "/week-6" },
-                { title: "第 7 周 · 透视", link: "/week-7" },
-                { title: "第 8 周 · 风格与完成", link: "/week-8" },
-              ],
+              items: weekItems,
             },
             {
               title: "附录",
@@ -62,6 +56,7 @@ export default defineConfig({
     solid(solidBase.startConfig({ diagnostics: true })),
   ],
   test: {
+    include: ["src/**/*.test.{ts,tsx}"],
     environment: "jsdom",
     globals: false,
     setupFiles: ["./vitest-setup.ts"],

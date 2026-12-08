@@ -1,17 +1,7 @@
 import { For } from "solid-js";
+import { TOTAL_LESSONS, pad2, weeks } from "../data/course";
 import { asset } from "../lib/paths";
 import { Timer } from "./Timer";
-
-const weeks = [
-  { n: "01", title: "线条", sub: "先让手敢动", lessons: ["一条线画到底", "曲线与圆", "排线：用疏密做深浅"], out: "一片叶子" },
-  { n: "02", title: "基本形", sub: "把世界装进盒子", lessons: ["圆与椭圆", "方体与圆柱", "杯子：三个部分"], out: "一只马克杯" },
-  { n: "03", title: "光影", sub: "光从哪来", lessons: ["三大面：亮、灰、暗", "球体：让它鼓起来", "苹果与投影"], out: "一个苹果" },
-  { n: "04", title: "自然", sub: "中轴与分叉", lessons: ["叶：一条中轴定形状", "树：先干后冠", "盆栽：把三样东西组合"], out: "一盆小植物" },
-  { n: "05", title: "动物", sub: "先几何，再柔软", lessons: ["猫头：圆加十字", "猫身：一颗豆子", "完整的猫"], out: "猫 + 植物" },
-  { n: "06", title: "人与生活", sub: "比例与关节", lessons: ["从火柴人到 7 头身", "关节与手", "桌面小物"], out: "桌面一角" },
-  { n: "07", title: "透视", sub: "所有退线去同一个点", lessons: ["一点透视：盒子", "房间：地板缝", "街角小店"], out: "街角咖啡店" },
-  { n: "08", title: "风格与完成", sub: "组装成一张画", lessons: ["线宽：让主线跳出来", "上色：三笔完成淡彩", "完整流程：毕业作品"], out: "窗边一角" },
-];
 
 const warmups = [
   { n: "01", name: "直线雨", time: "3 分钟", how: "30 条 8 cm 长线，横、竖、斜各 10 条。只看终点，不看笔尖。", why: "让手进入状态，找回速度。" },
@@ -42,7 +32,7 @@ export function Home() {
             给零基础的你：一台 iPad mini，一支 Apple Pencil，每周三次，每次半小时。不追求“像”，先追求“敢画”。八周之后，你会有一张愿意发给朋友的画。
           </p>
           <div class="chips">
-            <span><b>8</b> 周 · <b>24</b> 课</span>
+            <span><b>{weeks.length}</b> 周 · <b>{TOTAL_LESSONS}</b> 课</span>
             <span>每次 <b>30–45</b> 分钟</span>
             <span>iPad mini + Pencil</span>
             <span>免费 App 也能学</span>
@@ -94,18 +84,18 @@ export function Home() {
             <p class="eyebrow">The route</p>
             <h2>八周，一条不会迷路的路</h2>
           </div>
-          <p class="side">共 24 课 · 约 20 小时<br />每课都有完成标准</p>
+          <p class="side">共 {TOTAL_LESSONS} 课 · 约 20 小时<br />每课都有完成标准</p>
         </div>
         <p class="section-lead">每一周只解决一个问题，并且都有一个能拿出手的小产出。你可以随时停下来，但不要跳周。</p>
         <div class="map">
           <For each={weeks}>
             {(w) => (
-              <a class="map-card" href={asset(`course/week-${Number(w.n)}`)}>
-                <div class="wn">WEEK {w.n}</div>
+              <a class="map-card" href={asset(`course/week-${w.n}`)}>
+                <div class="wn">WEEK {pad2(w.n)}</div>
                 <h3>{w.title}</h3>
                 <p class="wsub">{w.sub}</p>
                 <ul>
-                  <For each={w.lessons}>{(l) => <li>{l}</li>}</For>
+                  <For each={w.lessons}>{(l) => <li>{l.title}</li>}</For>
                 </ul>
                 <div class="wout">
                   产出 <b>{w.out}</b>

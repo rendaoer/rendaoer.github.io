@@ -1,0 +1,61 @@
+@media (max-width: 1100px) {
+  .home { padding-inline: 22px; }
+  .map { grid-template-columns: repeat(2, 1fr); }
+  .warmups { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .home-hero { grid-template-columns: 1fr; gap: 34px; padding-top: 26px; }
+  .home-cover { max-width: 520px; }
+  .rules { grid-template-columns: 1fr; }
+  .home-cta { grid-template-columns: 1fr; }
+  .home-cta .home-actions { justify-content: flex-start; }
+  .figrow { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+  .section-head .side { text-align: left; }
+}
+
+@media (max-width: 680px) {
+  .home { padding-inline: 18px; }
+  .map, .warmups { grid-template-columns: 1fr; }
+  .sheets { grid-template-columns: 1fr; }
+  .home-hero h1 { font-size: 42px; }
+  .timer-hint { margin-left: 0; }
+  .lesson { padding: 18px 16px; }
+  .meta .row { grid-template-columns: 1fr; gap: 1px; }
+  .progress-pill { right: 12px; bottom: 12px; }
+}
+
+/* Let the landing page break out of the docs content column */
+body { overflow-x: clip; }
+[class*="_article_"]:has(.home),
+[class*="_content_"]:has(.home) {
+  max-width: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+body:has(.home) .progress-pill { display: none; }
+[class*="_content_"]:not(:has(.home)) {
+  max-width: min(calc(100dvw - 2.5rem), 62rem);
+}
+
+/* 移动端侧栏按钮：默认主题写死英文 Menu */
+header button:has(svg path[d^="M3 4h18v2H3z"]) {
+  font-size: 0;
+  gap: 7px;
+}
+header button:has(svg path[d^="M3 4h18v2H3z"])::after {
+  content: "菜单";
+  font-size: 13px;
+  line-height: 1;
+}
+@media (max-width: 680px) {
+  article table { display: block; overflow-x: auto; white-space: nowrap; }
+  .figrow { max-width: 100%; }
+}
+button[class*="_mobile-nav-menu_"] { display: none !important; }
+@media (max-width: 680px) {
+  .progress-pill { padding: 6px; gap: 0; }
+  .progress-pill > span:last-child { display: none; }
+}
+button[aria-label="Change theme mode"] { display: none !important; }

@@ -1,0 +1,33 @@
+/* ---------- faq ---------- */
+details {
+  border-bottom: 1px dashed var(--hair);
+  padding: 2px 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 13px 26px 13px 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+  position: relative;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::after {
+  content: "+";
+  position: absolute;
+  right: 2px;
+  top: 10px;
+  font-size: 20px;
+  color: var(--accent);
+  font-weight: 300;
+  transition: .2s;
+}
+details[open] summary::after { transform: rotate(45deg); }
+details p { font-size: 13.5px; color: var(--muted); margin: 0 0 14px; max-width: 60ch; }
+
+.terms { margin: 22px 0 0; }
+.terms > div { padding: 12px 0; border-bottom: 1px dashed var(--hair); }
+.terms dt { font-weight: 600; font-size: 14px; color: var(--ink); }
+.terms dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.75; }
+

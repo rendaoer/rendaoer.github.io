@@ -1,0 +1,37 @@
+/* ---------- progress pill ---------- */
+.progress-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: rgba(46, 42, 37, .94);
+  color: #f8f2e4 !important;
+  font-size: 12px;
+  text-decoration: none !important;
+  box-shadow: 0 18px 40px -18px rgba(46, 42, 37, .7);
+}
+.progress-pill .ring {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: conic-gradient(var(--ochre) var(--p), #5c554a 0);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.progress-pill .ring::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #2e2a25;
+}
+.progress-pill .ring span { position: relative; z-index: 1; font-size: 9px; color: #f8f2e4; }
+.progress-pill b { font-weight: 600; }
+

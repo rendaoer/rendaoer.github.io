@@ -9,10 +9,12 @@ type SheetCardProps = {
 export function SheetCard(props: SheetCardProps) {
   const pdf = () => asset(`sheets/${props.file}.pdf`);
   const png = () => asset(`sheets/${props.file}.png`);
+  // 预览用 720px 宽的 WebP；原始 300dpi PNG 只在点“下载”时才加载
+  const preview = () => asset(`sheets/${props.file}.preview.webp`);
   return (
     <div class="sheet">
       <a class="sheet-preview" href={pdf()} target="_blank" rel="noopener">
-        <img src={png()} alt={`${props.title} 练习纸预览`} loading="lazy" />
+        <img src={preview()} width="720" height="1018" alt={`${props.title} 练习纸预览`} loading="lazy" decoding="async" />
       </a>
       <h3>{props.title}</h3>
       <p>{props.desc}</p>

@@ -1,15 +1,5 @@
-import { isServer } from "@solidjs/web";
-import { createSignal, For, onSettled } from "solid-js";
-
-const KEY = "sketch-course-v2";
-
-function read(): Record<string, boolean> {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) || "{}") || {};
-  } catch {
-    return {};
-  }
-}
+import { For, onSettled } from "solid-js";
+import { isDone, startProgress, toggleLesson } from "../lib/progress";
 
 type LessonProps = {
   id: string;
@@ -23,37 +13,21 @@ type LessonProps = {
 };
 
 export function Lesson(props: LessonProps) {
-  const [checked, setChecked] = createSignal(false);
-
-  onSettled(() => {
-    if (isServer) return;
-    setChecked(!!read()[props.id]);
-  });
-
-  function toggle() {
-    const state = read();
-    if (checked()) delete state[props.id];
-    else state[props.id] = true;
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch {}
-    setChecked(!checked());
-    window.dispatchEvent(new Event("course-progress"));
-  }
+  onSettled(startProgress);
 
   return (
-    <article class={["lesson", { done: checked() }]} id={props.id}>
+    <article class={["lesson", { done: isDone(props.id) }]} id={props.id}>
       <div class="lesson-head">
         <span class="ln">{props.n}</span>
         <h3>{props.title}</h3>
         <button
           type="button"
           class="check"
-          onClick={toggle}
-          aria-pressed={checked() ? "true" : "false"}
+          onClick={() => toggleLesson(props.id)}
+          aria-pressed={isDone(props.id) ? "true" : "false"}
           aria-label={`标记完成：${props.title}`}
         >
-          {checked() ? "✓" : ""}
+          {isDone(props.id) ? "✓" : ""}
         </button>
       </div>
       <p class="goal">{props.goal}</p>

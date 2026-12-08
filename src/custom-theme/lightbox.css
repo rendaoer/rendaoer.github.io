@@ -1,0 +1,36 @@
+/* ---------- lightbox ---------- */
+.course-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(38, 33, 26, .86);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+.course-lightbox-inner {
+  position: relative;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 14px;
+  max-width: min(860px, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+}
+.course-lightbox-inner img { width: min(800px, 86vw); max-height: 72vh; height: auto; object-fit: contain; margin: 0 auto; }
+.course-lightbox-inner p { text-align: center; font-size: 12.5px; color: var(--muted); margin: 8px 0 2px; }
+.course-lightbox-close {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 8px;
+}
+

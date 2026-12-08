@@ -1,0 +1,33 @@
+/* ---------- sheets ---------- */
+.sheets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0; }
+.sheet {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sheet-preview {
+  display: block;
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  background: #fff;
+  aspect-ratio: 1240 / 860;
+  overflow: hidden;
+}
+.sheet-preview img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sheet h3 { font-size: 17px; margin: 2px 0 0; }
+.sheet p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.7; }
+.sheet-dl { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+.sheet-dl a {
+  font-size: 12px;
+  padding: 5px 11px;
+  border: 1px solid var(--hair-2);
+  border-radius: 999px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.sheet-dl a:hover { border-color: var(--accent); color: var(--accent); }
+
